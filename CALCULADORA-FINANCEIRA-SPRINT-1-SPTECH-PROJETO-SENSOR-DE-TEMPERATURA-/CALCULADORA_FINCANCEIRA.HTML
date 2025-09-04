@@ -153,7 +153,7 @@ ps ~= 10-->
 
     
         // atribuir o valor de equipamento 
-        var valor_equipamentos = Number(valor_maquinario * input_qnt_quipamentos.value) / cotacao;
+        var valor_equipamentos = Number((valor_maquinario * input_qnt_quipamentos.value) / cotacao);
 
         if(sensor.value == 'nao'){
          preco_manuntencao = valor_equipamentos * 0.50;
@@ -165,14 +165,14 @@ ps ~= 10-->
 
         var ganhos_por_hora = Number((3200 * preco_bauxita) * input_qnt_quipamentos.value);
 
-        var ganhos_entregas_hora = Number((ganhos_por_hora * input_num_caminhoes.value) / (60 / tempo_carregamento.value)).toFixed(2);
+        var ganhos_entregas_hora = Number((ganhos_por_hora * input_num_caminhoes.value) / (60 / tempo_carregamento.value));
 
-        var orcamento_total = Number(preco_manuntencao + valor_equipamentos).toFixed(2);
+        var orcamento_total = Number(preco_manuntencao + valor_equipamentos);
 
-        resposta.innerHTML = `O valor que irá pagar no total será de ${moeda.value}$: ${valor_equipamentos} <br>
-        com este(s) equipamento(s), ganhará por hora ${moeda.value}$: ${ganhos_por_hora} no continente selecionado (${lugar.value})<br>
-        e receberá em entregas por hora em torno de ${moeda.value}$: ${ganhos_entregas_hora}.<br><br>
-        O orçamento máximo para a operação de todos os equipamentos é ${moeda.value} $: ${orcamento_total}`;
+        resposta.innerHTML = `O valor que irá pagar no total será de ${moeda.value}$: ${(valor_equipamentos).toFixed(2)} <br>
+        com este(s) equipamento(s), ganhará por hora ${moeda.value}$: ${(ganhos_por_hora).toFixed(2)} no continente selecionado (${lugar.value})<br>
+        e receberá em entregas por hora em torno de ${moeda.value}$: ${(ganhos_entregas_hora).toFixed(2)}.<br><br>
+        O orçamento máximo para a operação de todos os equipamentos é ${moeda.value} $: ${(orcamento_total).toFixed(2)}`;
 
         }
     </script>
