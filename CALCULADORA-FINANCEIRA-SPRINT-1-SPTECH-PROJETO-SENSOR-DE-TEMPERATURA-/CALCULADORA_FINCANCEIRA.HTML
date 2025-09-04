@@ -1,0 +1,182 @@
+<!-- ADIÇÕES A SEREM FEITAS -->
+ <!-- 1: UM ORÇAMENTO PREVISTO JUTO AOS VALORES DE MANUTENÇÃO -->
+  <!-- 2: UM ORÇAMENTO REDUZIDO DEVIDO A REDUÇÃO DE MANUTENÇÕES NECESSÁRIAS AO USAR O SENSOR-->
+<!-- 3: IMPLEMENTAÇÃO DE UM INPUT PARA COMPRA OU ALUGADO-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .div_background{
+   background-color: rgb(204, 225, 243);
+    font-family: Arial, Helvetica, sans-serif;
+        border-radius: 20px;
+          width: 50%;
+    }
+.div_maquinario{
+    padding: 5px;
+}
+.pickaxe{
+    width: 50%;
+    
+}
+</style>
+
+
+<!-- //////////////////////////////////////HTML/////////////////////////////////-->
+<body>
+    <div class="div_background">
+        <div class="div_maquinario">
+        <!-- Coletor seria uma pá carregadeira, faz a pura função de coleta -->
+    FARÁ USO DE NOSSOS SENSORES DE TEMPERATURA? 
+    <select id="sensor">
+        <option value="sim">SIM</option>
+        <option value="nao">NÃO</option>
+    </select><br>
+    QUAL O TIPO DO MAQUINARIO? Perfurantes ou de escavação?<br>
+    <select id="input_tipo"><br>
+        <option value="perfurantes">PERFURANTES</option>
+        <option value="escavacao">ESCAVAÇÃO</option>
+    </select><br>
+    QUANTOS DESSES EQUIPAMENTOS <br>
+    <input type="number" id="input_qnt_quipamentos"><br>
+    <!-- 3 escavadeiras conseguem "produzir" 9.500 toneladas por hora
+
+    UMA ESCAVADEIRA = 3.200 TONELADAS POR HORA (vou usar como base pra todo equipamento individual)
+    Dados do TCC na URL a baixo:
+
+    https://repositorio.unifesspa.edu.br/bitstream/123456789/367/1/TCC_Estudo%20do%20dimensionamento%20de%20equipamentos.pdf
+
+     vou usar a bauxita como base, calcinada (em pó) e não calcinada (bruto/detritos) -->
+     EM QUE CONTINENTE ACONTECERÁ A OPERAÇÃO?
+    <select id="lugar"><br>
+        <option value="NA">NA</option>
+        <option value="AS">AS</option>
+        <option value="SA">SA</option>
+    </select><br>
+     <!-- TABELA DE PREÇO (BUSINESS ANALYT IQ)
+      https://businessanalytiq.com/procurementanalytics/index/bauxite-price-index/  -->
+    <!--Bauxita em "North amercica" = 30.44 US/t-->
+    <!--Bauxita em "Asia" = 81.25 US/t-->
+    <!--Bauxita em  "South America" = 35.45 US/t-->
+
+    QUAL A MOEDA PARA O RESULTADO? 
+    <select id="moeda">
+        <option value="EU">EU</option>
+        <option value="US">US</option>
+        <option value="BRL">BRL</option>
+    </select><br>
+    NUMERO DE CAMINHÕES A ATENDER ESTE EQUIPAMENTO <br>
+    <input type="number" id="input_num_caminhoes"><br>
+    QUAL O TEMPO EM MINUTOS DE CARREGAMENTO <br>
+    <input type="number" id="tempo_carregamento">
+
+    <button onclick="operacao()">RENTABILIDADE</button>
+    <div id="resposta"></div>
+  </div>
+    <div class="pickaxe">
+        <img src="https://wiki.hypixel.net/images/b/b6/SkyBlock_items_enchanted_iron_pickaxe.gif" alt="">
+     </div>
+
+</div>
+<!--//////////////////////////////////////////////////////////JAVA//////////////////////////////////////////////////////////////-->
+
+
+
+<!-- Ps = (Pm*(100/Nm))/100, quantificação da porcentagem de manutenção em superaquecimento do motor dentre aos possíveis problemas
+Ps = (Pm*(100/Nm))/100
+
+Ps = Porcentagem de superaquecimento no motor 
+Pm = Porcentagem de manutenção associado ao motor
+Nm = Número dos principais problemas associado a defasagem de um motor
+ (Superaquecimento)
+(Falha na partida)
+(vazamento de oleo)
+(Consumo demasiado de combustivel) 
+(Velas de ignição)
+
+Ps = (48*(100/5))/100
+ps ~= 10-->
+
+
+
+
+    <script>
+        var cotacao = 1;
+
+        var preco_bauxita = 0;
+
+        var valor_maquinario = 0;
+
+        var preco_manuntencao = 0;
+
+        function operacao(){
+            
+        // preço da bauxita baseada no continente em que fará a coleta
+        if(lugar.value == 'NA'){
+            preco_bauxita = 30.44;
+        } else {
+            if(lugar.value == 'AS'){
+                preco_bauxita = 81.25;
+            } else {
+                if(lugar.value == 'SA'){
+                    preco_bauxita = 35.45;
+                }
+            }
+        }
+
+
+        // mudança na cotação entre dólar e euro
+             if(moeda.value == 'EU'){
+            cotacao = 6.35;
+        } else {
+            if(moeda.value == 'US'){
+                cotacao = 5.43;
+            } else {
+                if(moeda.value == 'BRL'){
+                    cotacao = 1;
+                }
+            }
+        }
+        // atribuir valor do maquinário com base nos valores que já temos em escavadeira e perfuratriz
+        if(input_tipo.value == 'perfurantes'){
+            valor_maquinario = 3500000;
+        }else{
+            if(input_tipo.value == 'escavacao'){
+            valor_maquinario = 1200000;
+        }
+    }
+
+    
+        // atribuir o valor de equipamento 
+        var valor_equipamentos = Number(valor_maquinario * input_qnt_quipamentos.value) / cotacao;
+
+        if(sensor.value == 'nao'){
+         preco_manuntencao = valor_equipamentos * 0.50;
+        }else{
+            if(sensor.value == 'sim'){
+              preco_manuntencao = valor_equipamentos * 0.45;   
+            }
+        }
+
+        var ganhos_por_hora = Number((3200 * preco_bauxita) * input_qnt_quipamentos.value);
+
+        var ganhos_entregas_hora = Number((ganhos_por_hora * input_num_caminhoes.value) / (60 / tempo_carregamento.value)).toFixed(2);
+
+        var orcamento_total = Number(preco_manuntencao + valor_equipamentos).toFixed(2);
+
+        resposta.innerHTML = `O valor que irá pagar no total será de ${moeda.value}$: ${valor_equipamentos} <br>
+        com este(s) equipamento(s), ganhará por hora ${moeda.value}$: ${ganhos_por_hora} no continente selecionado (${lugar.value})<br>
+        e receberá em entregas por hora em torno de ${moeda.value}$: ${ganhos_entregas_hora}.<br><br>
+        O orçamento máximo para a operação de todos os equipamentos é ${moeda.value} $: ${orcamento_total}`;
+
+        }
+    </script>
+
+
+</body>
+</html>
