@@ -30,6 +30,7 @@
 <!-- //////////////////////////////////////HTML/////////////////////////////////-->
 <body>
     <div class="div_background">
+        <H1>CALCULADORA SIMULADORA DE ORÇAMENTO</H1>
         <div class="div_maquinario">
         <!-- Coletor seria uma pá carregadeira, faz a pura função de coleta -->
     FARÁ USO DE NOSSOS SENSORES DE TEMPERATURA? 
@@ -37,7 +38,7 @@
         <option value="sim">SIM</option>
         <option value="nao">NÃO</option>
     </select><br>
-    QUAL O TIPO DO MAQUINARIO? Perfurantes ou de escavação?<br>
+    QUAL O TIPO DO MAQUINARIO? <span style="color: blue;">Perfurantes ou de escavação?</span><br>
     <select id="input_tipo"><br>
         <option value="perfurantes">PERFURANTES</option>
         <option value="escavacao">ESCAVAÇÃO</option>
@@ -73,9 +74,10 @@
     NUMERO DE CAMINHÕES A ATENDER ESTE EQUIPAMENTO <br>
     <input type="number" id="input_num_caminhoes"><br>
     QUAL O TEMPO EM MINUTOS DE CARREGAMENTO <br>
-    <input type="number" id="tempo_carregamento">
-
-    <button onclick="operacao()">RENTABILIDADE</button>
+    <input type="number" id="tempo_carregamento"><br>
+    EM QUANTOS MESES PRETENDE FAZER ESSA OPERAÇÃO? <br>
+    <input type="number" id="input_meses"><br>
+    <button onclick="operacao()">ORÇAMENTO</button>
     <div id="resposta"></div>
   </div>
     <div class="pickaxe">
@@ -107,11 +109,8 @@ ps ~= 10-->
 
     <script>
         var cotacao = 1;
-
         var preco_bauxita = 0;
-
         var valor_maquinario = 0;
-
         var preco_manuntencao = 0;
 
         function operacao(){
@@ -164,15 +163,15 @@ ps ~= 10-->
         }
 
         var ganhos_por_hora = Number((3200 * preco_bauxita) * input_qnt_quipamentos.value);
-
         var ganhos_entregas_hora = Number((ganhos_por_hora * input_num_caminhoes.value) / (60 / tempo_carregamento.value));
-
         var orcamento_total = Number(preco_manuntencao + valor_equipamentos);
+        var gastos_mes = Number(orcamento_total / input_meses.value);
 
         resposta.innerHTML = `O valor que irá pagar no total será de ${moeda.value}$: ${(valor_equipamentos).toFixed(2)} <br>
         com este(s) equipamento(s), ganhará por hora ${moeda.value}$: ${(ganhos_por_hora).toFixed(2)} no continente selecionado (${lugar.value})<br>
         e receberá em entregas por hora em torno de ${moeda.value}$: ${(ganhos_entregas_hora).toFixed(2)}.<br><br>
-        O orçamento máximo para a operação de todos os equipamentos é ${moeda.value} $: ${(orcamento_total).toFixed(2)}`;
+        O orçamento máximo para a operação de todos os equipamentos é ${moeda.value}$: ${(orcamento_total).toFixed(2)}<br>
+        fara um gasto médio de ${moeda.value}$: ${(gastos_mes).toFixed(2)} por mês`;
 
         }
     </script>
